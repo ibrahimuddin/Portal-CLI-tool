@@ -2,6 +2,10 @@ import pandas as pd
 from datetime import datetime
 import json
 from dateutil import parser
+import numpy as np
+
+import warnings
+warnings.simplefilter(action='ignore', category=pd.errors.SettingWithCopyWarning)
 
 class ProjectDataAnalyser:
     def __init__(self,filepath):
@@ -10,6 +14,7 @@ class ProjectDataAnalyser:
 
       self.data = pd.read_csv(filepath, delimiter='\t')
       self.data = self.data.drop(columns=['description', 'title', 'ad_ref'])
+      self.data.rename(columns={"end_date" : "end-date"}, inplace=True)
 
       self.empty_meta_data = None
       self.projects_without_pi = None
@@ -18,6 +23,7 @@ class ProjectDataAnalyser:
       self.invalid_or_no_end_date = None
 
       self.analyse()
+
 
     def analyse(self):
         self.extract_empty_meta_data()
@@ -38,15 +44,15 @@ class ProjectDataAnalyser:
             self.data['metadata'].str.contains('end|end_date', case=False, na=False)
             ]
         
-        self.contains_end_date['end_date'] = self.contains_end_date['metadata'].apply(self.extract_end_date)
-        self.contains_end_date['parsed_date'] = self.contains_end_date['end_date'].apply(self.parse_end_date)
+        self.contains_end_date['end-date'] = self.contains_end_date['metadata'].apply(self.extract_end_date)
+        self.contains_end_date['parsed-date'] = self.contains_end_date['end-date'].apply(self.parse_end_date)
 
     def extract_expired_projects(self):
         timestamp = datetime.now()
-        self.expired_projects = self.contains_end_date[self.contains_end_date['parsed_date']< timestamp]
+        self.expired_projects = self.contains_end_date[self.contains_end_date['parsed-date']< timestamp]
 
     def extract_projects_with_invalid_or_no_end_date(self):
-        self.invalid_or_no_end_date = self.contains_end_date[self.contains_end_date['parsed_date'].isna()]
+        self.invalid_or_no_end_date = self.contains_end_date[self.contains_end_date['parsed-date'].isna()]
         
     def parse_end_date(self,end_date):
       try:
@@ -67,6 +73,8 @@ class ProjectDataAnalyser:
           return None
     
     def get_array(self, df, column):
+        # to not truncate the output
+        np.set_printoptions(threshold=np.inf)
         return df[column].to_numpy()
     
 def main():
@@ -88,8 +96,8 @@ def main():
     - name
     - metadata
     - pi
-    - end_date
-    - parsed_date
+    - end-date
+    - parsed-date
   """
 
   # e.g if you wanted to print the  names of the projects with empty meta data
