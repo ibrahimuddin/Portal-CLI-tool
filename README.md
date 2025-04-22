@@ -9,7 +9,6 @@ This project helps analyse and extract metadata from the e-Research portal API. 
   - Projects with no listed PI
   - Expired projects
   - Projects with invalid/ no end date
-
 - Filter results by column (e.g., '--field pi', '-f name', etc.)
 
 ## 🚀 How to Run
@@ -27,9 +26,7 @@ cd portal-end-date-query
 pip install -r requirements.txt
 ```
 
-### 3. Update the main() method accordingly (information on the query.py file)
-
-### 4. Run the CLI
+### 3. Run the CLI
 
 ```bash
 python3 portalquery/cli.py expired-projects --field pi
