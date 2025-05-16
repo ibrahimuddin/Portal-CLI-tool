@@ -2,8 +2,12 @@ from typing import Optional
 import typer
 from query import ProjectDataAnalyser 
 
-# from portalquery  import __app_name__, __version__
+'''
+Features that need to be added : 
 
+1. Filter queries by project-type (HPC/ RDS)
+2. Use PORTAL API instead of generated txt file
+'''
 app = typer.Typer()
 analyser = ProjectDataAnalyser("data/202502-results.txt")
 
