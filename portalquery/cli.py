@@ -2,14 +2,10 @@ from typing import Optional
 import typer
 from query import ProjectDataAnalyser 
 
-'''
-Features that need to be added : 
+# from portalquery  import __app_name__, __version__
 
-1. Filter queries by project-type (HPC/ RDS)
-2. Use PORTAL API instead of generated txt file
-'''
 app = typer.Typer()
-analyser = ProjectDataAnalyser("data/202502-results.txt")
+analyser = ProjectDataAnalyser()
 
 def display_field(df,field,valid_fields):
     if field not in valid_fields:
@@ -17,7 +13,6 @@ def display_field(df,field,valid_fields):
         raise typer.Exit(code=1)
     
     print(analyser.get_array(df,field))
-    
 
 @app.command()
 def empty_meta_data(field: str = typer.Option(
@@ -28,7 +23,7 @@ def empty_meta_data(field: str = typer.Option(
     case_sensitive=True,
     prompt=False
 )):
-    VALID_FIELDS=["id", "name", "metadata", "pi"]
+    VALID_FIELDS=["id", "name", "metadata", "pi_id"]
 
     display_field(analyser.empty_meta_data,field,VALID_FIELDS)
 
@@ -41,7 +36,7 @@ def projects_without_pi(field: str = typer.Option(
     case_sensitive=True,
     prompt=False
 )):
-    VALID_FIELDS=["id", "name", "metadata", "pi"]
+    VALID_FIELDS=["id", "name", "metadata", "pi_id"]
 
     display_field(analyser.projects_without_pi,field,VALID_FIELDS)
 
@@ -54,7 +49,7 @@ def contains_end_date(field: str = typer.Option(
     case_sensitive=True,
     prompt=False
 )):
-    VALID_FIELDS=["id", "name", "metadata", "pi", "end-date", "parsed-date"]
+    VALID_FIELDS=["id", "name", "metadata", "pi_id", "end-date", "parsed-date"]
     
     display_field(analyser.contains_end_date,field, VALID_FIELDS)
 
@@ -67,7 +62,7 @@ def expired_projects(field: str = typer.Option(
     case_sensitive=True,
     prompt=False
 )):
-    VALID_FIELDS=["id", "name", "metadata", "pi", "end-date", "parsed-date"]
+    VALID_FIELDS=["id", "name", "metadata", "pi_id", "end-date", "parsed-date"]
 
     display_field(analyser.expired_projects,field, VALID_FIELDS)
 
@@ -80,7 +75,7 @@ def invalid_or_no_end_date(field: str = typer.Option(
     case_sensitive=True,
     prompt=False
 )):
-    VALID_FIELDS=["id", "name", "metadata", "pi", "end-date", "parsed-date"]
+    VALID_FIELDS=["id", "name", "metadata", "pi_id", "end-date", "parsed-date"]
 
     display_field(analyser.invalid_or_no_end_date, field, VALID_FIELDS)
 

@@ -7,14 +7,35 @@ import numpy as np
 import warnings
 warnings.simplefilter(action='ignore', category=pd.errors.SettingWithCopyWarning)
 
+import mysql.connector
+import yaml
+
+with open('/etc/mysql_ops_readonly.yaml', 'r') as file:
+    credentials = yaml.safe_load(file)
+    username, password = next(iter(credentials.items()))
+
+db = mysql.connector.connect(
+    host="ermysql1.er.kcl.ac.uk",
+    user=username,
+    password=password,
+    database="er_portal"
+)
+cursor = db.cursor()
+
 class ProjectDataAnalyser:
-    def __init__(self,filepath):
+    def __init__(self):
       pd.set_option('display.max_rows', None)
       pd.set_option('display.max_colwidth',None)
 
-      self.data = pd.read_csv(filepath, delimiter='\t')
-      self.data = self.data.drop(columns=['description', 'title', 'ad_ref'])
-      self.data.rename(columns={"end_date" : "end-date"}, inplace=True)
+      cursor.execute("SELECT * FROM `groups`")
+      rows = cursor.fetchall()
+      columns = [description[0] for description in cursor.description]
+
+      pd.set_option('display.max_columns', None)
+      pd.set_option('display.max_rows', None)
+      pd.set_option('display.width', 200)
+      self.data = pd.DataFrame(rows,columns=columns)
+      self.data = self.data.drop(columns=['description', 'updated_at', 'deleted_at' , 'staff_only', 'auto_accept', 'requestable', 'requestable_tpl', 'visible', 'readonly', 'ad_sync_at', 'locked', 'locked_at', 'quota_ram', 'quota_ram_used', 'quota_cpu', 'quota_cpu_used', 'quota_disk', 'quota_disk_used', 'quota_sites', 'quota_sites_used', 'sync_restricted_until', 'quota_nvme', 'quota_nvme_used', 'ad_gid', 'quota_disk_rds', 'quota_disk_rds_used', 'tre', 'project'])
 
       self.empty_meta_data = None
       self.projects_without_pi = None
@@ -32,12 +53,11 @@ class ProjectDataAnalyser:
         self.extract_expired_projects()
         self.extract_projects_with_invalid_or_no_end_date()
 
-        
     def extract_empty_meta_data(self):
         self.empty_meta_data = self.data[(self.data['metadata']=='[]') | (self.data['metadata'].isna())]
   
     def extract_projects_without_pi(self):
-        self.projects_without_pi = self.data[self.data['pi'].isna()]
+        self.projects_without_pi = self.data[self.data['pi_id'].isna()]
 
     def extract_projects_with_end_date(self):
         self.contains_end_date = self.data[
@@ -75,13 +95,12 @@ class ProjectDataAnalyser:
     def get_array(self, df, column):
         # to not truncate the output
         np.set_printoptions(threshold=np.inf)
+        print(len(df))
         return df[column].to_numpy()
     
 def main():
 
-  # replace filepath with the correct filepath
-  filepath = 'data/202502-results.txt'
-  analyser = ProjectDataAnalyser(filepath)
+  analyser = ProjectDataAnalyser()
 
   """
   List of DataFrame's available : 
@@ -100,15 +119,15 @@ def main():
     - parsed-date
   """
 
-  # e.g if you wanted to print the  names of the projects with empty meta data
-  print('projects with empty meta data: ', analyser.get_array(analyser.empty_meta_data,'name'))
+#   # e.g if you wanted to print the  names of the projects with empty meta data
+#   print('projects with empty meta data: ', analyser.get_array(analyser.empty_meta_data,'name'))
 
-  # e.g if you wanted to print the pi's of the projects with invalid/ no end dates
-  print('projects with invalid/ no end date: ' , analyser.get_array(analyser.invalid_or_no_end_date,'pi'))
+#   # e.g if you wanted to print the pi's of the projects with invalid/ no end dates
+#   print('projects with invalid/ no end date: ' , analyser.get_array(analyser.invalid_or_no_end_date,'pi'))
 
   # e.g if you wanted to print the complete expired projects DataFrame
-  print('expired_projects: ', analyser.expired_projects)
-
+#   pd.set_option('display.max_rows', None)
+#   print('expired_projects: ', len(analyser.expired_projects))
 
 if __name__ == '__main__':
   main()
