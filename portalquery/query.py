@@ -7,20 +7,16 @@ import numpy as np
 import warnings
 warnings.simplefilter(action='ignore', category=pd.errors.SettingWithCopyWarning)
 
-import mysql.connector
-import yaml
+import database
 
-with open('/etc/mysql_ops_readonly.yaml', 'r') as file:
-    credentials = yaml.safe_load(file)
-    username, password = next(iter(credentials.items()))
+cursor = database.db.cursor()
 
-db = mysql.connector.connect(
-    host="ermysql1.er.kcl.ac.uk",
-    user=username,
-    password=password,
-    database="er_portal"
-)
-cursor = db.cursor()
+# [('groups',), ('groups_emails',), ('groups_project_funders',), ('hpc_groups_view',), ('hpc_projects',), ('hpc_users_view',), ('inactive_users_view',), ('job_batches',), ('jobs',), ('migrations',), ('new_group_requests',), ('notifications',), ('os_projects',), ('personal_access_tokens',), ('project_funders',), ('rds_projects',), ('rechargeables',), ('site_deployments',), ('site_locations',), ('site_security_scans',), ('site_waf_exclusions',), ('sites',), ('ssh_pubkeys',), ('user_attributes',), ('user_groups',), ('user_sso_attributes',), ('users',), ('vdi_resources',)]
+# cursor.execute("SELECT * FROM `groups`")
+# rowz = cursor.fetchall()
+# colz = [desc[0] for desc in cursor.description]
+# print(pd.DataFrame(rowz,columns=colz).head(10))
+
 
 class ProjectDataAnalyser:
     def __init__(self):
@@ -128,6 +124,7 @@ def main():
   # e.g if you wanted to print the complete expired projects DataFrame
 #   pd.set_option('display.max_rows', None)
 #   print('expired_projects: ', len(analyser.expired_projects))
+
 
 if __name__ == '__main__':
   main()
