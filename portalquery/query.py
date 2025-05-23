@@ -11,11 +11,15 @@ import database
 
 cursor = database.db.cursor()
 
-# [('groups',), ('groups_emails',), ('groups_project_funders',), ('hpc_groups_view',), ('hpc_projects',), ('hpc_users_view',), ('inactive_users_view',), ('job_batches',), ('jobs',), ('migrations',), ('new_group_requests',), ('notifications',), ('os_projects',), ('personal_access_tokens',), ('project_funders',), ('rds_projects',), ('rechargeables',), ('site_deployments',), ('site_locations',), ('site_security_scans',), ('site_waf_exclusions',), ('sites',), ('ssh_pubkeys',), ('user_attributes',), ('user_groups',), ('user_sso_attributes',), ('users',), ('vdi_resources',)]
-# cursor.execute("SELECT * FROM `groups`")
-# rowz = cursor.fetchall()
-# colz = [desc[0] for desc in cursor.description]
-# print(pd.DataFrame(rowz,columns=colz).head(10))
+pd.set_option('display.max_columns', None)
+# pd.set_option('display.max_colwidth',None)
+
+cursor.execute("SELECT * FROM `groups`")
+rowz = cursor.fetchall()
+colz = [desc[0] for desc in cursor.description]
+df = pd.DataFrame(rowz,columns=colz)
+# print(df[['name', 'metadata']].head(50))
+print(df.head(50))  
 
 
 class ProjectDataAnalyser:
