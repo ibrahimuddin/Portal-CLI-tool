@@ -14,12 +14,12 @@ cursor = database.db.cursor()
 pd.set_option('display.max_columns', None)
 # pd.set_option('display.max_colwidth',None)
 
-cursor.execute("SELECT * FROM `groups`")
-rowz = cursor.fetchall()
-colz = [desc[0] for desc in cursor.description]
-df = pd.DataFrame(rowz,columns=colz)
-# print(df[['name', 'metadata']].head(50))
-print(df.head(50))  
+# cursor.execute("SELECT * FROM `groups`")
+# rowz = cursor.fetchall()
+# colz = [desc[0] for desc in cursor.description]
+# df = pd.DataFrame(rowz,columns=colz)
+# # print(df[['name', 'metadata']].head(50))
+# print(df.head(50))  
 
 
 class ProjectDataAnalyser:
