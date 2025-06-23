@@ -29,6 +29,6 @@ pip install -r requirements.txt
 ### 3. Run the CLI
 
 ```bash
-python3 portalquery/cli.py expired-projects --field pi
+poetry python portalquery/cli.py expired-projects --field pi
 ```
 
