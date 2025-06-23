@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "portal-end-date-query"
+version = "0.1.0"
+description = ""
+authors = ["Mohammed Ibrahim Uddin (k2480846) <mohammed_ibrahim.uddin@kcl.ac.uk>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pandas = "^2.3.0"
+matplotlib = "^3.10.3"
+typer = "^0.16.0"
+jupyter = "^1.1.1"
+colorama = "^0.4.6"
+mysql-connector-python = "^9.3.0"
+pyyaml = "^6.0.2"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
