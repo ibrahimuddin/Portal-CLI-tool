@@ -23,12 +23,12 @@ cd portal-end-date-query
 ### 2. Install required files
 
 ```bash
-pip install -r requirements.txt
+poetry install
 ```
 
 ### 3. Run the CLI
 
 ```bash
-poetry python portalquery/cli.py expired-projects --field pi
+poetry run python portalquery/cli.py expired-projects --field pi
 ```
 
