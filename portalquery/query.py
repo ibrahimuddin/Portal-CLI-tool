@@ -7,9 +7,9 @@ import numpy as np
 import warnings
 warnings.simplefilter(action='ignore', category=pd.errors.SettingWithCopyWarning)
 
-import database
+from .database import *
 
-cursor = database.db.cursor()
+cursor = db.cursor()
 
 pd.set_option('display.max_columns', None)
 # pd.set_option('display.max_colwidth',None)

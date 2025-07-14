@@ -4,6 +4,7 @@ version = "0.1.0"
 description = ""
 authors = ["Mohammed Ibrahim Uddin (k2480846) <mohammed_ibrahim.uddin@kcl.ac.uk>"]
 readme = "README.md"
+packages = [{include = "portalquery"}]
 
 [tool.poetry.dependencies]
 python = "^3.10"
@@ -14,8 +15,16 @@ jupyter = "^1.1.1"
 colorama = "^0.4.6"
 mysql-connector-python = "^9.3.0"
 pyyaml = "^6.0.2"
+argparse = "^1.4.0"
 
 
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+empty-meta-data = 'portalquery:run_empty_meta_data'
+projects-without-pi = 'portalquery:run_projects_without_pi'
+contains-end-date = 'portalquery:run_contains_end_date'
+expired-projects = 'portalquery:run_expired_projects'
+invalid-or-no-end-date = 'portalquery:run_invalid_or_no_end_date'

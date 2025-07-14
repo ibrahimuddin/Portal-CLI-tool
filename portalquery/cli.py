@@ -1,8 +1,8 @@
 from typing import Optional
 import typer
-from query import ProjectDataAnalyser 
+from .query import ProjectDataAnalyser 
 
-# from portalquery  import __app_name__, __version__
+import argparse
 
 app = typer.Typer()
 analyser = ProjectDataAnalyser()
@@ -14,71 +14,37 @@ def display_field(df,field,valid_fields):
     
     print(analyser.get_array(df,field))
 
-@app.command()
-def empty_meta_data(field: str = typer.Option(
-    "name",
-    "--field",
-    "-f",
-    help="Column to display",
-    case_sensitive=True,
-    prompt=False
-)):
+def create_parser(df,valid_fields, description):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument(
+        "--field", "-f",
+        default="name",
+        help="Column to display"
+    )
+    args = parser.parse_args()
+    display_field(df,args.field,valid_fields)
+
+def empty_meta_data_main():
     VALID_FIELDS=["id", "name", "metadata", "pi_id"]
 
-    display_field(analyser.empty_meta_data,field,VALID_FIELDS)
+    create_parser(df=analyser.empty_meta_data,valid_fields=VALID_FIELDS,description="Query for projects with empty metadata")
 
-@app.command()
-def projects_without_pi(field: str = typer.Option(
-    "name",
-    "--field",
-    "-f",
-    help="Column to display",
-    case_sensitive=True,
-    prompt=False
-)):
+def projects_without_pi_main():
     VALID_FIELDS=["id", "name", "metadata", "pi_id"]
 
-    display_field(analyser.projects_without_pi,field,VALID_FIELDS)
+    create_parser(df=analyser.projects_without_pi, valid_fields=VALID_FIELDS, description="Query for those projects without a PI listed")
 
-@app.command()
-def contains_end_date(field: str = typer.Option(
-    "name",
-    "--field",
-    "-f",
-    help="Column to display",
-    case_sensitive=True,
-    prompt=False
-)):
-    VALID_FIELDS=["id", "name", "metadata", "pi_id", "end-date", "parsed-date"]
-    
-    display_field(analyser.contains_end_date,field, VALID_FIELDS)
-
-@app.command()
-def expired_projects(field: str = typer.Option(
-    "name",
-    "--field",
-    "-f",
-    help="Column to display",
-    case_sensitive=True,
-    prompt=False
-)):
+def contains_end_date_main():
     VALID_FIELDS=["id", "name", "metadata", "pi_id", "end-date", "parsed-date"]
 
-    display_field(analyser.expired_projects,field, VALID_FIELDS)
+    create_parser(df=analyser.contains_end_date, valid_fields=VALID_FIELDS, description="Query for projects that contain an end date")
 
-@app.command()
-def invalid_or_no_end_date(field: str = typer.Option(
-    "name",
-    "--field",
-    "-f",
-    help="Column to display",
-    case_sensitive=True,
-    prompt=False
-)):
+def expired_projects_main():
     VALID_FIELDS=["id", "name", "metadata", "pi_id", "end-date", "parsed-date"]
 
-    display_field(analyser.invalid_or_no_end_date, field, VALID_FIELDS)
+    create_parser(df=analyser.expired_projects, valid_fields=VALID_FIELDS, description="Query for projects that are expired")
 
+def invalid_or_no_end_date_main():
+    VALID_FIELDS=["id", "name", "metadata", "pi_id", "end-date", "parsed-date"]
 
-if __name__ == "__main__":
-    app()
+    create_parser(df=analyser.invalid_or_no_end_date, valid_fields=VALID_FIELDS, description="Query for projects with an invalid, or no end date")

@@ -1,21 +1,19 @@
+from .cli import *
 
-__app_name__ = "PortalQuery"
-__version__ = "0.1.0"
+# __app_name__ = "PortalQuery"
+# __version__ = "0.1.0"
 
-(
-    SUCCESS,
-    DIR_ERROR,
-    FILE_ERROR,
-    DB_READ_ERROR,
-    DB_WRITE_ERROR,
-    JSON_ERROR,
-    ID_ERROR,
-) = range(7)
+def run_empty_meta_data():
+    empty_meta_data_main()
 
-ERRORS = {
-    DIR_ERROR: "config directory error",
-    FILE_ERROR: "config file error",
-    DB_READ_ERROR: "database read error",
-    DB_WRITE_ERROR: "database write error",
-    ID_ERROR: "to-do id error",
-}
+def run_projects_without_pi():
+    projects_without_pi_main()
+
+def run_contains_end_date():
+    contains_end_date_main()
+
+def run_expired_projects():
+    expired_projects_main()
+
+def run_invalid_or_no_end_date():
+    invalid_or_no_end_date_main()
