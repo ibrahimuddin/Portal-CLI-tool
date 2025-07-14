@@ -1,16 +1,13 @@
-from typing import Optional
-import typer
 from .query import ProjectDataAnalyser 
-
 import argparse
+import sys
 
-app = typer.Typer()
 analyser = ProjectDataAnalyser()
 
 def display_field(df,field,valid_fields):
     if field not in valid_fields:
-        typer.echo(f"❌ Invalid field: {field}. Must be one of {valid_fields}.")
-        raise typer.Exit(code=1)
+        print(f"❌ Invalid field: {field}. Must be one of {valid_fields}.")
+        sys.exit(1)
     
     print(analyser.get_array(df,field))
 
